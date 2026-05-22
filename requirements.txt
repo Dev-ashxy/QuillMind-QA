@@ -1,0 +1,54 @@
+# ========================================
+# QuillMind - Q&A Module (Abantika's Part)
+# Requirements for LOCAL MACHINE WITH GPU
+# ========================================
+# INSTALL ORDER (run these in terminal):
+#
+#   Step 1 — Install PyTorch with CUDA (pick your CUDA version):
+#     CUDA 11.8:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#     CUDA 12.1:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#     CUDA 12.4:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#
+#   Step 2 — Install everything else:
+#     pip install -r requirements.txt
+#
+#   Step 3 — Install faiss-gpu (GPU-accelerated vector search):
+#     pip install faiss-gpu
+#     (if faiss-gpu fails, fallback: pip install faiss-cpu)
+# ========================================
+
+# Document Reading
+PyPDF2==3.0.1
+python-docx==1.1.0
+pdfplumber==0.11.0
+
+# NLP & Transformers (T5 + BERT + Qwen2.5-7B)
+transformers==4.44.0
+sentencepiece==0.2.0
+accelerate==0.33.0
+bitsandbytes==0.43.3        # 4-bit/8-bit quantization for Qwen-7B on GPU
+optimum==1.22.0              # model optimization utilities
+
+# Embeddings & Vector Store (use faiss-gpu separately — see above)
+sentence-transformers==3.0.1
+huggingface-hub==0.24.0
+
+# Dataset
+datasets==2.20.0
+
+# Scoring & Evaluation
+bert-score==0.3.13
+rouge-score==0.1.2
+evaluate==0.4.2
+
+# Grammar Refinement
+language-tool-python==2.8.1
+
+# UI
+gradio==4.40.0
+
+# Utilities
+numpy==1.26.4
+pandas==2.2.2
+tqdm==4.66.4
+nltk==3.8.1
